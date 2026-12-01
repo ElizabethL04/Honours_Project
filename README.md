@@ -12,7 +12,7 @@ This is an educational research prototype, not a production security system.
 
 ## Getting started
 
-Requirements: Python 3.10 or later, NetworkX and cryptography.
+Requirements: Python 3.10 or later. All dependencies (NetworkX, cryptography, Matplotlib and Pillow) are installed through `requirements.txt`.
 
 From the directory containing `main.py`, optionally create a virtual environment:
 
@@ -37,7 +37,11 @@ python -m unittest -v
 | `encryption.py` | Converts integer secrets to symmetric keys using HKDF-SHA256 and encrypts/decrypts messages with Fernet. |
 | `main.py` | Demonstrates unrestricted ciphertext delivery and authorized/unauthorized decryption attempts. |
 | `test_scheme.py` | Automated tests for reachability, collusion criterion, cycles, wrong keys and tampering. |
-| `requirements.txt` | Python dependencies. |
+| `visualize_tests.py` | Runs tests and generates a static graph, decryption matrix and test summary. |
+| `animate_tests.py` | Animates the encryption, transmission and decryption attempts. |
+| `test_results.png` | Generated static test visualization. |
+| `test_animation.gif` | Generated animated test visualization. |
+| `requirements.txt` | Core and visualization dependencies. |
 
 ## 1. Data-flow model
 
@@ -128,6 +132,39 @@ To try another network, edit `nodes` and `edges` in `main.py`. For example, addi
 
 All four tests passed when the README was revised. These are functional tests, not a proof of cryptographic security.
 
+### Test visualizations
+
+Both visualization scripts use actual encryption/decryption attempts and run the existing automated tests. They simulate ciphertext delivery rather than real network transport.
+
+**Static visualization**
+
+```bash
+python visualize_tests.py
+```
+
+The script displays the policy graph, source-recipient decryption matrix and automated test summary, and saves `test_results.png`.
+
+![Static test results](test_results.png)
+
+**Animated visualization**
+
+```bash
+python animate_tests.py
+```
+
+The animation highlights each source-recipient pair, illustrates ciphertext transmission, shows the exponent ratio used for key derivation, and progressively fills the decryption matrix. It saves `test_animation.gif` and opens a visualization window.
+
+To generate the GIF without opening a window, or choose a different output filename:
+
+```bash
+python animate_tests.py --no-show
+python animate_tests.py --no-show --output custom_animation.gif
+```
+
+![Animated test results](test_animation.gif)
+
+For the default diamond network, the expected results are nine authorized decryptions and seven blocked attempts. The visualizations illustrate functional correctness, not a formal security proof. The animation replays test outcomes; its timing is illustrative, not a performance benchmark.
+
 ### Comparison with direct key distribution
 
 | Class | Direct distribution | Akl–Taylor |
@@ -160,3 +197,5 @@ Suggested further experiments: vary graph size and structure, measure credential
 3. [NetworkX documentation](https://networkx.org/documentation/stable/)
 4. [Fernet documentation](https://cryptography.io/en/latest/fernet/)
 5. [HKDF documentation](https://cryptography.io/en/latest/hazmat/primitives/key-derivation-functions/#hkdf)
+6. [Matplotlib animation documentation](https://matplotlib.org/stable/api/animation_api.html)
+7. [Pillow documentation](https://pillow.readthedocs.io/)

@@ -190,6 +190,21 @@ Suggested further experiments: vary graph size and structure, measure credential
 - Revocation, dynamic policy updates, real network transport and side-channel protection are outside the current implementation.
 - Public exponents grow as the number of classes increases, creating a storage/computation trade-off.
 
+### Table 1: Comparison of the Akl–Taylor Paper and Current Implementation
+
+| Component | Akl–Taylor Paper | Current Implementation |
+|---|---|---|
+| Prime assignment | Distinct primes | Distinct primes |
+| Modulus | Product of two large primes | 2048-bit composite modulus |
+| Master key | Randomly selected | Cryptographically generated |
+| Key generation | Modular exponentiation | Modular exponentiation |
+| Key derivation | Modular exponentiation | Modular exponentiation |
+| Symmetric key conversion | Hashing or other conversion | HKDF-SHA256 |
+| Message encryption | DES or modular exponentiation cipher | Fernet |
+| Message authentication | Not explicitly provided by the suggested ciphers | Provided by Fernet |
+| Graph preprocessing | Partial order assumed | Automatically generated |
+| Visualization | None | Static and animated |
+
 ## References
 
 1. S. G. Akl and P. D. Taylor, “Cryptographic Solution to a Problem of Access Control in a Hierarchy,” *ACM Transactions on Computer Systems*, vol. 1, no. 3, pp. 239–248, 1983. Section 3.2 and Appendix A.

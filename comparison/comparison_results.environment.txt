@@ -1,0 +1,5 @@
+Windows-10-10.0.26300-SP0
+Python 3.11.9
+NetworkX 3.1
+cryptography 46.0.7
+{'sizes': [10, 25, 50, 100], 'families': ('chain', 'tree', 'sparse_dag', 'dense_dag', 'cyclic', 'disconnected'), 'trials': 3, 'samples': 100, 'seed': 4106, 'output': WindowsPath('C:/Users/969el/Downloads/Honours_Project/comparison/comparison_results.csv')}

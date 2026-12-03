@@ -14,7 +14,7 @@ from encryption import encrypt, decrypt, cipher
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--no-show', action='store_true')
-    parser.add_argument('--output', type=Path, default=Path(__file__).with_name('test_animation.gif'))
+    parser.add_argument('--output', type=Path, default=Path('test_animation.gif'))
     args = parser.parse_args()
     result = unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(Tests))
     Tests.setUpClass()
@@ -75,6 +75,8 @@ def main():
         counts=[sum(v==k for _,_,v in attempts[:completed]) for k in (2,1,3)]
         footer.set_text(f'{completed}/16 attempts | {counts[0]} decrypted | {counts[1]} blocked | {counts[2]} mismatches | Unit tests: {result.testsRun-len(result.failures)-len(result.errors)-len(result.skipped)}/{result.testsRun} passed')
     animation=FuncAnimation(fig,update,frames=len(attempts)*3+5,interval=650,repeat=True,cache_frame_data=False)
+    args.output = Path(__file__).resolve().parent / 'figures' / args.output.name
+    args.output.parent.mkdir(parents=True, exist_ok=True)
     animation.save(args.output,writer=PillowWriter(fps=1.5),dpi=90)
     print(f'Saved {args.output}')
     if not args.no_show: plt.show()

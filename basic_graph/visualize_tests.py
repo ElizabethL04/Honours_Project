@@ -62,7 +62,11 @@ def main():
         ax.text(.98,.82-i*.16,status,transform=ax.transAxes,ha='right',fontweight='bold',color='#167443' if status=='PASS' else '#a33')
     counts = [sum(row.count(i) for row in matrix) for i in range(3)]
     fig.text(.5,.035,f'{counts[1]} authorized decryptions | {counts[0]} expected blocks | {counts[2]} mismatches. Functional tests, not a security proof.',ha='center',fontsize=11)
-    fig.tight_layout(rect=[0,.08,1,.9]); output=Path(__file__).with_name('test_results.png'); fig.savefig(output,dpi=180,bbox_inches='tight'); print(f'Saved {output}'); plt.show()
-
+    fig.tight_layout(rect=[0, .08, 1, .9])
+    output = Path(__file__).resolve().parent.parent / 'basic_graph' / 'figures' / 'test_results.png'
+    output.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(output, dpi=180, bbox_inches='tight')
+    print(f'Saved figure to: {output}')
+    plt.show()
 if __name__ == '__main__':
     main()

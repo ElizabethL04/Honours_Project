@@ -2,7 +2,10 @@ import unittest
 from math import gcd
 from functools import reduce
 import networkx as nx
+import sys
+from pathlib import Path
 from cryptography.fernet import InvalidToken
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from policy import build_policy
 from akl_taylor import Authority,derive
 from encryption import encrypt,decrypt,cipher
